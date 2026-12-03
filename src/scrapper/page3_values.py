@@ -18,8 +18,7 @@ def page3_values(handler: WebHandler, data: DataModel) -> None:
 
     handler.select_radio('VAL_BENEFICIARIO', 'CURTO', 1)
 
-    if data.cotas_impostos['ISS'] and (data.municipio != 'Rio de Janeiro'):
-        handler.select_radio('VAL_DEDUCAO', 'CURTO', 1)
+    handler.select_radio('VAL_DEDUCAO', 'CURTO', 1)
 
     handler.get_element('VAL_ALIQUOTA', 'CURTO').click()
     if not handler.get_elements('VAL_ALIQUOTA_OPT', 'CURTO'):
