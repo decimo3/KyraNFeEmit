@@ -27,7 +27,7 @@ def page4_emit(handler: WebHandler, data: DataModel) -> None:
 
     # Check
 
-    if data.cotas_impostos['ISS'] > 0 and data.municipio != 'Rio de Janeiro':
+    if data.cotas_impostos['ISS']:
         value_issqn_expected = data.valor_total * float(data.cotas_impostos['ISS'])
         value_issqn_calculated = kv_dict['ISSQN (Retido):']
         if (value_issqn_calculated - value_issqn_expected) > VALUE_TOLERANCE:
@@ -69,7 +69,7 @@ def page4_emit(handler: WebHandler, data: DataModel) -> None:
         float(value_irpj_expected) +
         float(value_ifcs_expected) +
         float(value_inss_expected) +
-        (float(data.valor_total * float(data.data['ISS'])) if data.cotas_impostos['ISS'] > 0 and data.municipio != 'Rio de Janeiro' else 0)
+        (float(data.valor_total * float(data.data['ISS'])) if data.cotas_impostos['ISS'] > 0 else 0)
     ))
     if (kv_dict['Valor líquido da NFS-e:'] - value_liquido_expected) > VALUE_TOLERANCE:
         raise throw_popup_error(ValueError(
