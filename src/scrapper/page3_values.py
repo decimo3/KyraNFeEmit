@@ -9,12 +9,12 @@ def page3_values(handler: WebHandler, data: DataModel) -> None:
 
     handler.select_radio('VAL_ISSQN', 'CURTO', 1)
 
-    if data.cotas_impostos['ISS'] and (data.municipio != 'Rio de Janeiro'):
-        handler.select_radio('VAL_RETIDO', 'CURTO', 2)
-        handler.loading_wait('NFSE_LOAD', 'CURTO')
-        handler.select_radio('VAL_TOMADOR', 'CURTO', 1)
-    else:
-        handler.select_radio('VAL_RETIDO', 'CURTO', 1)
+    #if data.cotas_impostos['ISS'] and (data.municipio != 'Rio de Janeiro'):
+    #    handler.select_radio('VAL_RETIDO', 'CURTO', 2)
+    #    handler.loading_wait('NFSE_LOAD', 'CURTO')
+    #    handler.select_radio('VAL_TOMADOR', 'CURTO', 1)
+    #else:
+    #    handler.select_radio('VAL_RETIDO', 'CURTO', 1)
 
     handler.select_radio('VAL_BENEFICIARIO', 'CURTO', 1)
 
