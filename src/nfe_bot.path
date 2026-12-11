@@ -59,7 +59,7 @@ VAL_ISSQN=//*[@name='ISSQN.HaSuspensao']/../span/i
 VAL_RETIDO=//*[@name='ISSQN.HaRetencao']/../span/i
 VAL_TOMADOR=//*[@name='ISSQN.TipoRetencao']/../span/i
 VAL_BENEFICIARIO=//*[@name='ISSQN.HaBeneficioMunicipal']/../span/i
-VAL_AJUSTE_BC=//*[@name='ISSQN.HaAjusteValorBC'/../span/i
+VAL_AJUSTE_BC=//*[@name='ISSQN.HaAjusteValorBC']/../span/i
 VAL_ALIQUOTA=#TributacaoFederal_PISCofins_SituacaoTributaria_chosen
 VAL_ALIQUOTA_OPT=//*[@id='TributacaoFederal_PISCofins_SituacaoTributaria_chosen']/div/ul/li
 VAL_ALIQUOTA_BASE=//*[@name='TributacaoFederal.PISCofins.BaseDeCalculo']
