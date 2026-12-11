@@ -56,6 +56,26 @@ def page2_service(handler: WebHandler, data: DataModel) -> None:
     handler.select_option('SERV_NBS_OPT', 'CURTO',
             str(int(data.cotas_impostos['NBS'])))
 
+    # DONE - Código de Situação Tributária
+    handler.get_element('SERV_SITUACAO', 'CURTO').click()
+    if not handler.get_elements('SERV_SITUACAO_OPT', 'CURTO'):
+        handler.get_element('SERV_SITUACAO', 'CURTO').click()
+    handler.get_element('SERV_SITUACAO_SRC', 'CURTO',
+            '000 - Tributação integral')
+    handler.select_option('SERV_SITUACAO_OPT', 'CURTO',
+            '000 - Tributação integral')
+
+    #handler.loading_wait('NFSE_LOAD', 'CURTO')
+
+    # DONE - Código de Classificação Tributária
+    handler.get_element('SERV_CLASSIFICA', 'CURTO').click()
+    if not handler.get_elements('SERV_CLASSIFICA_OPT', 'CURTO'):
+        handler.get_element('SERV_CLASSIFICA', 'CURTO').click()
+    handler.select_option('SERV_CLASSIFICA_OPT', 'CURTO',
+            '000001 - Situações tributadas')
+
+    #handler.loading_wait('NFSE_LOAD', 'CURTO')
+
     handler.get_element('SERV_CIO', 'CURTO').click()
     if not handler.get_elements('SERV_CIO_OPT', 'CURTO'):
         handler.get_element('SERV_CIO', 'CURTO').click()
