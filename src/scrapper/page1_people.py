@@ -7,13 +7,13 @@ from scrapper.webhandler import WebHandler, ElementNotFoundException
 
 def page1_people(handler: WebHandler, data: DataModel) -> None:
     ''' Method to handle with the first page 'Pessoas' '''
-    handler.driver.get(str(WAYPATH.get('EMIT_SITE', '')))
-    handler.select_radio('EMIT_IBS_CBS', 'CURTO', 1)
     current_date = datetime.datetime.now()
+    handler.driver.get(str(WAYPATH.get('EMIT_SITE', '')))
     handler.get_element('EMIT_COMPETENCIA', 'CURTO', current_date)
-    handler.get_element('EMIT_AVANCAR', 'CURTO').click()
+    handler.get_element('EMIT_CALENDARIO', 'CURTO').click()
     handler.loading_wait('NFSE_LOAD', 'CURTO')
-    #handler.select_radio('EMIT_EMITENTE_RDB', 'CURTO', 1) # Disabled
+    handler.select_radio('EMIT_IBS_CBS', 'CURTO', 1)
+    handler.select_radio('EMIT_EMITENTE_RDB', 'CURTO', 1)
     handler.get_element('EMIT_EMITENTE_INFO_BTN', 'CURTO').click()
     number = handler.get_element('EMIT_EMITENTE_NUMBER_TXT', 'CURTO').get_attribute("value")
     handler.get_element('EMIT_EMITENTE_NUMBER_TXT', 'CURTO', str(number).replace('.',''))
